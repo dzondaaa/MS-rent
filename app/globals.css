@@ -812,6 +812,8 @@ input[type="file"]::file-selector-button{
   .photo-picker-select input{top:8px;left:8px}
 }
 .cookie-panel{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:500;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.8fr);align-items:center;gap:18px;width:min(760px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:20px;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 16px 54px rgba(0,0,0,.24);transform:translateX(-50%)}
+.cookie-panel-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--text);font:inherit;font-size:23px;line-height:1;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.cookie-panel-close:hover{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--surface))}
 .cookie-panel-copy{min-width:0}
 .cookie-panel-copy>.eyebrow{font-size:10px}
 .cookie-panel-copy h2{margin:5px 0 7px;font-size:20px;letter-spacing:-.02em}
@@ -821,7 +823,7 @@ input[type="file"]::file-selector-button{
 .cookie-panel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .cookie-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;transition:border-color .15s ease,background .15s ease}
 .cookie-action:hover:not(:disabled){border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--surface))}
-.cookie-action:focus-visible,.cookie-settings-button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cookie-action:focus-visible,.cookie-settings-button:focus-visible,.cookie-panel-close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .cookie-action:disabled{opacity:.55;cursor:wait}
 .cookie-preference-list{display:grid;gap:8px;margin-top:12px}
 .cookie-preference-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer}
@@ -831,7 +833,7 @@ input[type="file"]::file-selector-button{
 .cookie-preference-row input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--red)}
 .cookie-always-on{flex:none;color:var(--muted);font-size:10px;font-weight:700}
 .cookie-error{margin-top:8px!important;color:var(--red)!important;font-size:12px!important;font-weight:700}
-.cookie-settings-button{display:block;margin:4px 0 0;padding:0;border:0;background:transparent;color:var(--footer-muted);font:inherit;font-size:13px;text-align:right;cursor:pointer}
+.cookie-settings-button{display:block;width:fit-content;margin:4px 0 0;padding:3px 0;border:0;border-radius:3px;background:transparent;color:var(--footer-muted);font:inherit;font-size:13px;line-height:1.4;text-align:right;cursor:pointer}
 .cookie-settings-button:hover{color:var(--footer-text);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){
   .cookie-panel{grid-template-columns:1fr;gap:12px;padding:16px}

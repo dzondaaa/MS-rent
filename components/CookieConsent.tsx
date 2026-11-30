@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 type VolbaSledovani = {
@@ -123,6 +123,7 @@ export default function SpravaSouhlasuCookies() {
   const [pripraveno, nastavitPripraveno] = useState(false);
   const [volba, nastavitVolbu] = useState<VolbaSledovani | null>(null);
   const [nastaveniOtevreno, nastavitOtevreniNastaveni] = useState(false);
+  const [panelSkryty, nastavitSkrytiPanelu] = useState(false);
   const [vybranaAnalytika, nastavitVybranouAnalytiku] = useState(false);
   const [ukladani, nastavitUkladani] = useState(false);
   const [chyba, nastavitChybu] = useState("");
@@ -141,8 +142,18 @@ export default function SpravaSouhlasuCookies() {
       try { localStorage.removeItem(KLIC_VOLBY); } catch {}
     }
     nastavitPripraveno(true);
+  }, []);
 
+  const zavritPanel = useCallback(() => {
+    nastavitOtevreniNastaveni(false);
+    nastavitVybranouAnalytiku(volba?.analytika ?? false);
+    nastavitChybu("");
+    nastavitSkrytiPanelu(true);
+  }, [volba]);
+
+  useLayoutEffect(() => {
     function otevritNastaveni() {
+      nastavitSkrytiPanelu(false);
       nastavitVybranouAnalytiku(volba?.analytika ?? false);
       nastavitChybu("");
       nastavitOtevreniNastaveni(true);
@@ -150,6 +161,15 @@ export default function SpravaSouhlasuCookies() {
     window.addEventListener("ms-rent-open-cookie-settings", otevritNastaveni);
     return () => window.removeEventListener("ms-rent-open-cookie-settings", otevritNastaveni);
   }, [volba]);
+
+  useEffect(() => {
+    if (!pripraveno || panelSkryty || (volba !== null && !nastaveniOtevreno)) return;
+    function zavritKlavesou(udalost: KeyboardEvent) {
+      if (udalost.key === "Escape") zavritPanel();
+    }
+    window.addEventListener("keydown", zavritKlavesou);
+    return () => window.removeEventListener("keydown", zavritKlavesou);
+  }, [nastaveniOtevreno, panelSkryty, pripraveno, volba, zavritPanel]);
 
   useLayoutEffect(() => {
     if (!pripraveno || !volba?.analytika) return;
@@ -221,7 +241,8 @@ export default function SpravaSouhlasuCookies() {
       const odpoved = await fetch("/api/cookies/consent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorId: identifikator, analytics: true, version: VERZE_SOHLASU })
+        body: JSON.stringify({ visitorId: identifikator, analytics: true, version: VERZE_SOHLASU }),
+        signal: AbortSignal.timeout(10000)
       });
       if (!odpoved.ok) throw new Error("Záznam souhlasu se nepodařilo uložit.");
       nastavitVolbu(novaVolba);
@@ -235,13 +256,16 @@ export default function SpravaSouhlasuCookies() {
     }
   }
 
-  if (!pripraveno || (volba !== null && !nastaveniOtevreno)) return null;
+  if (!pripraveno || panelSkryty || (volba !== null && !nastaveniOtevreno)) return null;
 
   return (
-    <aside className="cookie-panel" aria-label="Nastavení cookies">
+    <aside id="ms-rent-cookie-panel" className="cookie-panel" role="dialog" aria-labelledby="cookie-panel-title">
+      <button type="button" className="cookie-panel-close" aria-label="Zavřít nastavení cookies" onClick={zavritPanel}>
+        <span aria-hidden="true">×</span>
+      </button>
       <div className="cookie-panel-copy">
         <span className="eyebrow">Soukromí na MS-rent</span>
-        <h2>{nastaveniOtevreno ? "Nastavení cookies" : "Používáme analytické cookies?"}</h2>
+        <h2 id="cookie-panel-title">{nastaveniOtevreno ? "Nastavení cookies" : "Používáme analytické cookies?"}</h2>
         <p>Nezbytné cookies zajišťují přihlášení. Volitelná analytika pomáhá zjistit, jak se web používá; po souhlasu se spustí Google Analytics 4 a Microsoft Clarity.</p>
         {nastaveniOtevreno && (
           <div className="cookie-preference-list">
