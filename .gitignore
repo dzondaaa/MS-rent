@@ -1,8 +1,12 @@
 node_modules/
 .next/
+.next-msrent/
 out/
-.env
-.env.local
-.env*.local
+.env*
+!.env.example
 *.log
+*.tsbuildinfo
 .DS_Store
+/data/*.sqlite*
+/public/uploads/*
+!/public/uploads/.gitkeep

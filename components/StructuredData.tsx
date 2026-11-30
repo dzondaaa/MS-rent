@@ -1,55 +1,45 @@
-import { machines } from "@/lib/machines";
-import { site } from "@/lib/site";
-import { seo } from "@/lib/seo";
+import { firemniNastaveni } from "@/lib/site";
+import { seoNastaveni } from "@/lib/seo";
 
-export default function StructuredData() {
-  const localBusiness = {
+export default function StrukturovanaData() {
+  const udajeMistniFirmy = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": `${seo.url}/#business`,
-    name: site.name,
-    legalName: site.company,
-    url: seo.url,
-    description: seo.description,
-    email: site.email,
-    ...(site.phone ? { telephone: site.phone } : {}),
+    "@id": seoNastaveni.url + "/#business",
+    name: firemniNastaveni.name,
+    legalName: firemniNastaveni.company,
+    taxID: firemniNastaveni.ico,
+    vatID: firemniNastaveni.dic,
+    url: seoNastaveni.url,
+    description: seoNastaveni.description,
+    email: firemniNastaveni.email,
+    ...(firemniNastaveni.phone ? { telephone: firemniNastaveni.phone } : {}),
     address: {
       "@type": "PostalAddress",
-      addressLocality: seo.city,
-      addressRegion: seo.region,
-      addressCountry: seo.country
+      streetAddress: firemniNastaveni.streetAddress,
+      addressLocality: firemniNastaveni.addressLocality,
+      postalCode: firemniNastaveni.postalCode,
+      addressRegion: seoNastaveni.region,
+      addressCountry: seoNastaveni.country
     },
-    areaServed: site.area,
-    makesOffer: machines.map((machine) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Product",
-        name: machine.name,
-        description: machine.short
-      }
-    }))
+    areaServed: firemniNastaveni.area,
+    knowsAbout: ["Půjčení techniky", "Dovoz materiálu", "Menší výkopové práce"]
   };
 
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${seo.url}/#website`,
-    url: seo.url,
-    name: site.name,
+    "@id": seoNastaveni.url + "/#website",
+    url: seoNastaveni.url,
+    name: firemniNastaveni.name,
     inLanguage: "cs-CZ",
-    publisher: { "@id": `${seo.url}/#business` }
+    publisher: { "@id": seoNastaveni.url + "/#business" }
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(udajeMistniFirmy) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
     </>
   );
 }

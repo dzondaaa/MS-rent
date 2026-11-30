@@ -1,27 +1,25 @@
-import { site } from "@/lib/site";
+import { firemniNastaveni } from "@/lib/site";
 
-export const seo = {
-  siteName: site.name,
-  legalName: site.company,
-  url: site.url,
+export const seoNastaveni = {
+  siteName: firemniNastaveni.name,
+  legalName: firemniNastaveni.company,
+  url: firemniNastaveni.url,
   locale: "cs_CZ",
-  city: site.city,
+  city: firemniNastaveni.city,
   region: "Ústecký kraj",
   country: "CZ",
   description:
-    "Půjčovna stavebních strojů v Děčíně a okolí. Pronájem pásového minibagru, pásového dumperu, vibrační desky a vibračního pěchu.",
+    "MS-rent nabízí půjčení techniky, dovoz materiálu a menší výkopové práce v Děčíně a okolí. Dostupnost a termín domluvíte přímo.",
   keywords: [
     "půjčovna stavebních strojů Děčín",
-    "pronájem minibagru Děčín",
-    "pronájem dumperu Děčín",
-    "vibrační deska Děčín",
-    "vibrační pěch Děčín",
-    "půjčovna stavební techniky",
+    "půjčení vozíku Děčín",
+    "dovoz materiálu Děčín",
+    "výkopové práce Děčín",
+    "půjčovna techniky Děčín",
     "MS-rent",
-    "MS ProfiTech"
   ]
 } as const;
 
-export function absoluteUrl(path = "/") {
-  return new URL(path, seo.url).toString();
+export function uplnaAdresa(cestaAktualni = "/") {
+  return new URL(cestaAktualni, seoNastaveni.url).toString();
 }

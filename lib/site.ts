@@ -1,11 +1,19 @@
-export const site = {
+export const firemniNastaveni = {
   name: "MS-rent",
   company: "MS ProfiTech s.r.o.",
+  ico: "11870559",
+  dic: "CZ11870559",
+  address: "Tichá 190, Děčín XXXII-Boletice nad Labem, 407 11 Děčín",
+  streetAddress: "Tichá 190",
+  addressLocality: "Děčín XXXII-Boletice nad Labem",
+  postalCode: "407 11",
   url: "https://ms-rent.cz",
   city: "Děčín",
   area: "Děčín a okolí",
   phone: "",
   phoneHref: "",
+  whatsappNumber: "+420 728 223 144",
+  whatsappHref: "420728223144",
   email: "info@ms-rent.cz",
   dzondaUrl: "https://dzondadesign.cz",
 } as const;

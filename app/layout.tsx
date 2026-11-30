@@ -1,40 +1,41 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
-import StructuredData from "@/components/StructuredData";
-import { seo } from "@/lib/seo";
+import Hlavicka from "@/components/Header";
+import Paticka from "@/components/Footer";
+import ZobrazeniPriPosunu from "@/components/ScrollReveal";
+import StrukturovanaData from "@/components/StructuredData";
+import SpravaSouhlasuCookies from "@/components/CookieConsent";
+import { seoNastaveni } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(seo.url),
-  applicationName: seo.siteName,
+  metadataBase: new URL(seoNastaveni.url),
+  applicationName: seoNastaveni.siteName,
   title: {
-    default: "MS-rent | Půjčovna stavebních strojů Děčín",
+    default: "MS-rent | Technika, dovoz materiálu a výkopy",
     template: "%s | MS-rent"
   },
-  description: seo.description,
-  keywords: [...seo.keywords],
+  description: seoNastaveni.description,
+  keywords: [...seoNastaveni.keywords],
   openGraph: {
     type: "website",
-    locale: seo.locale,
-    siteName: seo.siteName,
-    title: "MS-rent | Půjčovna stavebních strojů Děčín",
-    description: seo.description,
+    locale: seoNastaveni.locale,
+    siteName: seoNastaveni.siteName,
+    title: "MS-rent | Půjčení techniky a menší zemní práce",
+    description: seoNastaveni.description,
     images: [
       {
         url: "/og-cover.webp",
         width: 1200,
         height: 630,
-        alt: "MS-rent – půjčovna stavebních strojů v Děčíně"
+        alt: "MS-rent – technika, dovoz materiálu a menší výkopy"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "MS-rent | Půjčovna stavebních strojů Děčín",
-    description: seo.description,
-    images: ["/og-cover.jpg"]
+    title: "MS-rent | Půjčení techniky a menší zemní práce",
+    description: seoNastaveni.description,
+    images: ["/og-cover.webp"]
   },
   robots: {
     index: true,
@@ -67,15 +68,16 @@ export const viewport: Viewport = {
   colorScheme: "light dark"
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function HlavniRozlozeni({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="cs" suppressHydrationWarning>
       <body>
-        <StructuredData />
-        <ScrollReveal />
-        <Header />
+        <StrukturovanaData />
+        <ZobrazeniPriPosunu />
+        <Hlavicka />
         <main>{children}</main>
-        <Footer />
+        <Paticka />
+        <SpravaSouhlasuCookies />
       </body>
     </html>
   );

@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MS-rent | Půjčovna stavebních strojů",
+    name: "MS-rent | Technika a služby",
     short_name: "MS-rent",
-    description: "Půjčovna stavebních strojů v Děčíně a okolí.",
+    description: "Půjčení techniky, dovoz materiálu a menší výkopové práce.",
     start_url: "/",
     display: "standalone",
     background_color: "#151515",

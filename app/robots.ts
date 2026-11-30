@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { seo } from "@/lib/seo";
+import { seoNastaveni } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,10 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"]
+        disallow: ["/api/", "/admin", "/ucet", "/rezervace", "/odhlaseni"]
       }
     ],
-    sitemap: `${seo.url}/sitemap.xml`,
-    host: seo.url
+    sitemap: `${seoNastaveni.url}/sitemap.xml`,
+    host: seoNastaveni.url
   };
 }

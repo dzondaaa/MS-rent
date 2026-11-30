@@ -1,21 +1,26 @@
 import type { MetadataRoute } from "next";
-import { machines } from "@/lib/machines";
-import { seo } from "@/lib/seo";
+import { seznamZverejnenychNabidek } from "@/lib/offers";
+import { seoNastaveni } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: seo.url, changeFrequency: "weekly", priority: 1 },
-    { url: `${seo.url}/stroje`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${seo.url}/o-nas`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${seo.url}/faq`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${seo.url}/kontakt`, changeFrequency: "monthly", priority: 0.8 }
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const statickeStranky: MetadataRoute.Sitemap = [
+    { url: seoNastaveni.url, changeFrequency: "weekly", priority: 1 },
+    { url: seoNastaveni.url + "/stroje", changeFrequency: "weekly", priority: 0.9 },
+    { url: seoNastaveni.url + "/o-nas", changeFrequency: "monthly", priority: 0.6 },
+    { url: seoNastaveni.url + "/faq", changeFrequency: "monthly", priority: 0.6 },
+    { url: seoNastaveni.url + "/kontakt", changeFrequency: "monthly", priority: 0.8 },
+    { url: seoNastaveni.url + "/podminky", changeFrequency: "yearly", priority: 0.2 },
+    { url: seoNastaveni.url + "/soukromi", changeFrequency: "yearly", priority: 0.2 }
   ];
 
-  const machinePages: MetadataRoute.Sitemap = machines.map((machine) => ({
-    url: `${seo.url}/stroje/${machine.slug}`,
+  const nabidkyAktualni = await seznamZverejnenychNabidek();
+  const strankyNabidek: MetadataRoute.Sitemap = nabidkyAktualni.map((nabidkaAktualni) => ({
+    url: seoNastaveni.url + "/stroje/" + nabidkaAktualni.slug,
     changeFrequency: "weekly",
     priority: 0.8
   }));
 
-  return [...staticPages, ...machinePages];
+  return [...statickeStranky, ...strankyNabidek];
 }

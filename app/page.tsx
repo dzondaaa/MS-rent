@@ -1,89 +1,87 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import MachineCard from "@/components/MachineCard";
-import FaqList from "@/components/FaqList";
-import { machines } from "@/lib/machines";
-import { seo } from "@/lib/seo";
+import SeznamCasteDotazy from "@/components/FaqList";
+import Ikona from "@/components/Icon";
+import KartaNabidky from "@/components/MachineCard";
+import { seznamZverejnenychNabidek } from "@/lib/offers";
+import { seoNastaveni } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  description: seo.description
+  description: seoNastaveni.description
 };
 
-export default function HomePage() {
+export default async function UvodniStranka() {
+  const nabidkyAktualni = await seznamZverejnenychNabidek();
+
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy" data-reveal="left">
-            <span className="eyebrow">Půjčovna stavebních strojů • Děčín</span>
-            <h1>Technika, která vám usnadní práci.</h1>
-            <p className="lead">
-              Minibagr, dumper a hutnicí technika k pronájmu v Děčíně a okolí.
-              Jednoduše si vyberete stroj a domluvíme podmínky zapůjčení.
-            </p>
+      <section className="home-hero">
+        <div className="container home-hero-grid">
+          <div className="home-intro">
+            <span className="eyebrow">MS-rent <span aria-hidden="true">/</span> Děčín a okolí</span>
+            <h1>Technika, materiál a práce kolem domu.</h1>
+            <p className="lead">Půjčení vozíku a vybavení, dovoz materiálu i menší výkopové práce. Nejdřív probereme, co potřebujete, a domluvíme cenu i termín.</p>
             <div className="buttons">
-              <Link href="/stroje" className="button primary">Zobrazit stroje <span aria-hidden="true">→</span></Link>
-              <Link href="/kontakt" className="button">Nezávazná poptávka</Link>
+              <Link href="/kontakt" className="button primary">Domluvit poptávku</Link>
+              <Link href="/stroje" className="button">Aktuální nabídka</Link>
             </div>
-            <div className="hero-points" aria-label="Výhody půjčovny">
-              <div><b>01</b><span>Děčín a okolí</span></div>
-              <div><b>02</b><span>Pro firmy i jednotlivce</span></div>
-              <div><b>03</b><span>Rychlá domluva</span></div>
-            </div>
+            <p className="home-location"><Ikona name="pin" /> Děčín a blízké okolí</p>
           </div>
 
-          <div className="hero-image" data-reveal="right">
-            <Image src="/assets/minibagr.webp" alt="Pásový minibagr" fill priority sizes="(max-width: 800px) 100vw, 50vw" />
-            <div className="hero-image-label">
-              <small>K pronájmu</small>
-              <strong>Pásový minibagr</strong>
-              <Link href="/stroje/minibagr">Detail stroje →</Link>
-            </div>
-          </div>
+          <aside className="home-service-list" aria-label="Přehled služeb">
+            <p className="eyebrow">S čím pomůžeme</p>
+            <Link href="/stroje?typ=pronajem" className="home-service-row">
+              <span className="home-service-number">01</span><span><strong>Pronájem techniky</strong><small>Vozík a vybavení podle nabídky</small></span><span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/kontakt?sluzba=Dovoz%20materi%C3%A1lu" className="home-service-row">
+              <span className="home-service-number">02</span><span><strong>Dovoz materiálu</strong><small>Podle místa a domluveného množství</small></span><span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/kontakt?sluzba=Men%C5%A1%C3%AD%20v%C3%BDkopov%C3%A9%20pr%C3%A1ce" className="home-service-row">
+              <span className="home-service-number">03</span><span><strong>Menší výkopové práce</strong><small>Okolí domu, zahrady i stavby</small></span><span aria-hidden="true">→</span>
+            </Link>
+            <p className="home-service-footnote">Rozsah, dostupnost i cenu potvrdíme předem.</p>
+          </aside>
         </div>
       </section>
 
-      <section className="section white">
+      <section className="home-offers section white">
         <div className="container">
-          <div className="section-heading" data-reveal="up">
-            <div>
-              <span className="eyebrow">Naše technika</span>
-              <h2>Stroje k pronájmu</h2>
+          <div className="section-heading">
+            <div><span className="eyebrow">Nabídka</span><h2>Co je právě k dispozici</h2></div>
+            <Link href="/stroje" className="text-link">Celá nabídka <span aria-hidden="true">→</span></Link>
+          </div>
+          {nabidkyAktualni.length ? (
+            <div className="machine-grid">{nabidkyAktualni.slice(0, 3).map((nabidkaAktualni) => <KartaNabidky key={nabidkaAktualni.id} machine={nabidkaAktualni} />)}</div>
+          ) : (
+            <div className="home-empty-offer">
+              <p>Nabídku postupně doplňujeme. Pokud něco hledáte, napište nám a ověříme možnosti.</p>
+              <Link href="/kontakt" className="text-link">Poslat dotaz <span aria-hidden="true">→</span></Link>
             </div>
-            <p>U každého stroje najdete, na co se hodí a proč si ho půjčit.</p>
-          </div>
-          <div className="machine-grid">
-            {machines.map((machine) => <MachineCard key={machine.slug} machine={machine} />)}
-          </div>
+          )}
         </div>
       </section>
 
       <section className="section">
-        <div className="container simple-grid">
-          <div data-reveal="left">
-            <span className="eyebrow">Jak to funguje</span>
-            <h2>Pronájem bez zbytečných komplikací</h2>
-            <p className="lead small">Stačí tři jednoduché kroky a můžete se pustit do práce.</p>
-            <Link className="text-link" href="/kontakt">Přejít na poptávku →</Link>
-          </div>
-          <div className="steps" data-reveal="right">
-            <div><b>1</b><span><strong>Vyberte stroj</strong><small>Podle práce, kterou potřebujete udělat.</small></span></div>
-            <div><b>2</b><span><strong>Pošlete poptávku</strong><small>Napište termín a o jaký stroj máte zájem.</small></span></div>
-            <div><b>3</b><span><strong>Domluvíme předání</strong><small>Potvrdíme dostupnost a podmínky pronájmu.</small></span></div>
-          </div>
+        <div className="container home-process">
+          <div><span className="eyebrow">Jednoduchá domluva</span><h2>Od prvního dotazu po potvrzený termín.</h2></div>
+          <ol>
+            <li><b>01</b><span><strong>Popíšete, co potřebujete</strong><small>Napište místo, termín a rozsah práce.</small></span></li>
+            <li><b>02</b><span><strong>Probereme možnosti</strong><small>Upřesníme vybavení, dopravu a cenu.</small></span></li>
+            <li><b>03</b><span><strong>Potvrdíme domluvu</strong><small>Termín platí po potvrzení z naší strany.</small></span></li>
+          </ol>
         </div>
       </section>
 
       <section className="section white">
-        <div className="container narrow" data-reveal="up">
+        <div className="container narrow">
           <div className="section-heading compact">
             <div><span className="eyebrow">FAQ</span><h2>Časté otázky</h2></div>
-            <p>Nejdůležitější informace před zapůjčením stroje.</p>
+            <Link href="/faq" className="text-link">Všechny otázky <span aria-hidden="true">→</span></Link>
           </div>
-          <FaqList />
-          <div className="center-link"><Link href="/faq">Zobrazit všechny informace →</Link></div>
+          <SeznamCasteDotazy />
         </div>
       </section>
     </>
