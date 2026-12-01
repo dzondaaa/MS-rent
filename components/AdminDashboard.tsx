@@ -202,6 +202,7 @@ export default function PanelAdministrace({
     ukladaniNabidkyProbiha.current = true;
     nastavitZaneprázdneni(true);
     skrytNotifikaci();
+    zobrazitPrubeh(identifikatorAktualni ? "Ukládám změny položky…" : "Přidávám položku do nabídky…");
     const formularAktualni = udalostAktualni.currentTarget;
     const udajeAktualni = prelozitFormData(new FormData(formularAktualni), {
       nazev: "title", kategorie: "category", typ: "type", cenovyRezim: "pricingMode", popis: "description",
@@ -209,7 +210,9 @@ export default function PanelAdministrace({
       cenaZaKilometrNavic: "extraKmRateCzk", poznamkaKCene: "priceNote",
       isTrailer: "isTrailer"
     });
-    const jeZverejnena = formularAktualni.querySelector<HTMLInputElement>('input[name="zverejnit"]')?.checked || false;
+    const jeZverejnena = identifikatorAktualni
+      ? formularAktualni.querySelector<HTMLInputElement>('input[name="zverejnit"]')?.checked || false
+      : true;
     udajeAktualni.set("isPublished", String(jeZverejnena));
     const jeVozik = formularAktualni.querySelector<HTMLInputElement>('input[name="vozik"]')?.checked || false;
     udajeAktualni.set("isTrailer", String(jeVozik));
@@ -451,7 +454,18 @@ export default function PanelAdministrace({
         </div> : <p className="form-note">Nejdřív vytvořte kategorii. Při přidávání položky ji pak vyberete ze seznamu.</p>}
 
         <div className="section-heading compact"><div><span className="eyebrow">Správa nabídky</span><h2>Přidat položku</h2></div></div>
-        <form className="contact-form admin-offer-form" data-offer-kind={novyTypNabidky} data-pricing-mode={novyCenovyRezimNabidky} onSubmit={(udalostAktualni) => ulozitNabidku(udalostAktualni)}>
+        <form
+          className="contact-form admin-offer-form"
+          data-offer-kind={novyTypNabidky}
+          data-pricing-mode={novyCenovyRezimNabidky}
+          onSubmit={(udalostAktualni) => ulozitNabidku(udalostAktualni)}
+          onInvalidCapture={(udalostAktualni) => {
+            const poleAktualni = udalostAktualni.target;
+            if (poleAktualni instanceof HTMLInputElement || poleAktualni instanceof HTMLTextAreaElement || poleAktualni instanceof HTMLSelectElement) {
+              zobrazitNotifikaci(poleAktualni.validationMessage || "Zkontrolujte vyplněná pole.", "error");
+            }
+          }}
+        >
           <div className="form-row">
             <label>Název<input name="nazev" required minLength={2} maxLength={90} placeholder="Například Vozík za auto" /></label>
             <label>Kategorie<VlastniVyber name="kategorie" ariaLabel="Kategorie nové položky" disabled={categories.length === 0} options={categories.length === 0 ? [{ value: "", label: "Nejdřív vytvořte kategorii", disabled: true }] : categories.map((kategorieAktualni) => ({ value: kategorieAktualni, label: kategorieAktualni }))} value={vybranaKategorieNabidky} onChange={nastavitNovouKategoriiNabidky} /></label>
@@ -460,9 +474,9 @@ export default function PanelAdministrace({
           <label className="offer-pricing-mode">Ceník pronájmu<VlastniVyber name="cenovyRezim" ariaLabel="Ceník pronájmu" options={[{ value: "fixed", label: "Pevná cena podle dnů" }, { value: "negotiated", label: "Individuální cena" }]} value={novyCenovyRezimNabidky} onChange={(hodnota) => nastavitNovyCenovyRezimNabidky(hodnota as Nabidka["pricingMode"])} /></label>
           <label>Popis<textarea name="popis" required minLength={10} maxLength={1600} placeholder="Krátce popište vybavení nebo službu." /></label>
           <div className="rate-input-grid offer-rental-fields">
-            <label>Pracovní den · Kč/den<input name="cenaPracovniDen" type="number" min="0" max="10000000" step="1" /></label>
-            <label>Víkend · Kč/den<input name="cenaVikend" type="number" min="0" max="10000000" step="1" /></label>
-            <label>Svátek · Kč/den<input name="cenaSvatku" type="number" min="0" max="10000000" step="1" /></label>
+            <label>Pracovní den · Kč/den<input name="cenaPracovniDen" type="number" min="0" max="10000000" step="1" required={novyTypNabidky === "rental" && novyCenovyRezimNabidky === "fixed"} /></label>
+            <label>Víkend · Kč/den<input name="cenaVikend" type="number" min="0" max="10000000" step="1" required={novyTypNabidky === "rental" && novyCenovyRezimNabidky === "fixed"} /></label>
+            <label>Svátek · Kč/den<input name="cenaSvatku" type="number" min="0" max="10000000" step="1" required={novyTypNabidky === "rental" && novyCenovyRezimNabidky === "fixed"} /></label>
           </div>
           <label className="check-line trailer-discount-fields"><input name="vozik" type="checkbox" /> Vozík – uplatnit vícedenní slevu</label>
           <p className="form-note trailer-discount-note">U vozíku se sleva počítá z ceny pronájmu: 3–5 dní 15 %, od 6 dní 25 %.</p>
@@ -477,7 +491,6 @@ export default function PanelAdministrace({
             <label>Poznámka k ceně <span className="optional-label">nepovinné</span><input name="poznamkaKCene" maxLength={120} placeholder="Cena po domluvě" /></label>
             <div className="photo-field"><span>Fotografie položky <span className="optional-label">nejvýše 8</span></span><VyberFotografiiSpravce /></div>
           </div>
-          <label className="check-line"><input name="zverejnit" type="checkbox" defaultChecked /> Zobrazit na webu</label>
           <p className="form-note">Fotografie vyberte přímo ze zařízení. Název i umístění vytvoří systém a obrázky se převedou do WebP.</p>
           <button className="button primary" disabled={probihaPozadavek} type="submit">{probihaPozadavek ? "Ukládám..." : "Přidat do nabídky"}</button>
         </form>
