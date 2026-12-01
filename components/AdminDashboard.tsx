@@ -90,6 +90,8 @@ export default function PanelAdministrace({
   const smerovacAktualni = useRouter();
   const [feedback, nastavitZpetnouVazbu] = useState("");
   const [typZpetneVazby, nastavitTypZpetneVazby] = useState<"success" | "error" | "info">("success");
+  const [zpravaStavuNabidky, nastavitZpravuStavuNabidky] = useState("");
+  const [typStavuNabidky, nastavitTypStavuNabidky] = useState<"success" | "error" | "info">("info");
   const casovacNotifikace = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [probihaPozadavek, nastavitZaneprázdneni] = useState(false);
   const [novyTypNabidky, nastavitNovyTypNabidky] = useState<Nabidka["type"]>("rental");
@@ -121,8 +123,17 @@ export default function PanelAdministrace({
   function zobrazitPrubeh(zpravaAktualni: string) {
     if (casovacNotifikace.current) clearTimeout(casovacNotifikace.current);
     casovacNotifikace.current = null;
+    nastavitZpravuStavuNabidky(zpravaAktualni);
+    nastavitTypStavuNabidky("info");
     nastavitTypZpetneVazby("info");
     nastavitZpetnouVazbu(zpravaAktualni);
+  }
+
+  function zobrazitStavNabidky(zpravaAktualni: string, typAktualni: "success" | "error" | "info") {
+    nastavitZpravuStavuNabidky(zpravaAktualni);
+    nastavitTypStavuNabidky(typAktualni);
+    if (typAktualni === "info") zobrazitPrubeh(zpravaAktualni);
+    else zobrazitNotifikaci(zpravaAktualni, typAktualni);
   }
 
   useEffect(() => () => {
@@ -202,7 +213,7 @@ export default function PanelAdministrace({
     ukladaniNabidkyProbiha.current = true;
     nastavitZaneprázdneni(true);
     skrytNotifikaci();
-    zobrazitPrubeh(identifikatorAktualni ? "Ukládám změny položky…" : "Přidávám položku do nabídky…");
+      zobrazitPrubeh(identifikatorAktualni ? "Ukládám změny položky…" : "Přidávám položku do nabídky…");
     const formularAktualni = udalostAktualni.currentTarget;
     const udajeAktualni = prelozitFormData(new FormData(formularAktualni), {
       nazev: "title", kategorie: "category", typ: "type", cenovyRezim: "pricingMode", popis: "description",
@@ -250,7 +261,12 @@ export default function PanelAdministrace({
         method: identifikatorAktualni ? "PATCH" : "POST",
         body: udajeAktualni
       });
-      const vysledekAktualni = await odpovedAktualni.json();
+      let vysledekAktualni: { message?: string; notifications?: { configured?: boolean; failed?: number } };
+      try {
+        vysledekAktualni = await odpovedAktualni.json();
+      } catch {
+        throw new Error(`Server vrátil nečitelnou odpověď (HTTP ${odpovedAktualni.status}). Zkontrolujte terminál, ve kterém běží web.`);
+      }
       if (!odpovedAktualni.ok) throw new Error(vysledekAktualni.message || "Položku se nepodařilo uložit.");
       let zpravaUlozeni = identifikatorAktualni
         ? jeZverejnena ? "Změny byly uloženy a položka je zveřejněná na webu." : "Změny byly uloženy a položka je skrytá."
@@ -272,9 +288,9 @@ export default function PanelAdministrace({
         formularAktualni.dispatchEvent(new Event("msrent-fotky-ulozeny"));
       }
       smerovacAktualni.refresh();
-      zobrazitNotifikaci(zpravaUlozeni, typUlozeni);
+      zobrazitStavNabidky(zpravaUlozeni, typUlozeni);
     } catch (reason) {
-      zobrazitNotifikaci(reason instanceof Error ? reason.message : "Položku se nepodařilo uložit.", "error");
+      zobrazitStavNabidky(reason instanceof Error ? reason.message : "Položku se nepodařilo uložit.", "error");
     } finally {
       ukladaniNabidkyProbiha.current = false;
       nastavitZaneprázdneni(false);
@@ -462,7 +478,7 @@ export default function PanelAdministrace({
           onInvalidCapture={(udalostAktualni) => {
             const poleAktualni = udalostAktualni.target;
             if (poleAktualni instanceof HTMLInputElement || poleAktualni instanceof HTMLTextAreaElement || poleAktualni instanceof HTMLSelectElement) {
-              zobrazitNotifikaci(poleAktualni.validationMessage || "Zkontrolujte vyplněná pole.", "error");
+              zobrazitStavNabidky(poleAktualni.validationMessage || "Zkontrolujte vyplněná pole.", "error");
             }
           }}
         >
@@ -493,6 +509,7 @@ export default function PanelAdministrace({
           </div>
           <p className="form-note">Fotografie vyberte přímo ze zařízení. Název i umístění vytvoří systém a obrázky se převedou do WebP.</p>
           <button className="button primary" disabled={probihaPozadavek} type="submit">{probihaPozadavek ? "Ukládám..." : "Přidat do nabídky"}</button>
+          {zpravaStavuNabidky && <p className={`admin-form-feedback ${typStavuNabidky}`} role={typStavuNabidky === "error" ? "alert" : "status"} aria-live={typStavuNabidky === "error" ? "assertive" : "polite"}>{zpravaStavuNabidky}</p>}
         </form>
 
         {nabidkyAktualni.length > 0 && (

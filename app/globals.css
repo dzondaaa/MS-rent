@@ -683,6 +683,12 @@ input[type="file"]::file-selector-button{
 :root[data-theme="dark"] .admin-toast{background:#183320;color:#b8f0c4}
 :root[data-theme="dark"] .admin-toast.error{background:#3a1b1d;color:#ffc1c5}
 :root[data-theme="dark"] .admin-toast.info{background:#392d15;color:#ffdf91}
+.admin-form-feedback{margin:8px 0 0;padding:12px 14px;border:1px solid #27834b;border-radius:9px;background:#edf8f0;color:#155d30;font-size:14px;font-weight:700;line-height:1.5}
+.admin-form-feedback.error{border-color:#c92c35;background:#fff0f0;color:#8f1720}
+.admin-form-feedback.info{border-color:#bd8a21;background:#fff8e6;color:#74500a}
+:root[data-theme="dark"] .admin-form-feedback{background:#183320;color:#b8f0c4}
+:root[data-theme="dark"] .admin-form-feedback.error{background:#3a1b1d;color:#ffc1c5}
+:root[data-theme="dark"] .admin-form-feedback.info{background:#392d15;color:#ffdf91}
 .photo-picker{display:grid;gap:8px;margin-top:6px}
 .photo-picker input[type="file"]{margin:0!important}
 .photo-picker-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}
