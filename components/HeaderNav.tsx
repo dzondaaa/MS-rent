@@ -20,12 +20,12 @@ export default function NavigaceHlavicky({ signedInName: prihlaseneJmeno }: { si
 
   return (
     <>
-      <nav className={otevreno ? "nav open" : "nav"} aria-label="Hlavní navigace">
+      <nav id="primary-navigation" className={otevreno ? "nav open" : "nav"} aria-label="Hlavní navigace">
         {links.map(([href, stitAktualni]) => {
           const aktivniHodnota = href === "/" ? pathname === "/" : pathname.startsWith(href);
-          return <Link key={href} href={href} className={aktivniHodnota ? "active" : ""}>{stitAktualni}</Link>;
+          return <Link key={href} href={href} className={aktivniHodnota ? "active" : ""} onClick={() => nastavitOtevreno(false)}>{stitAktualni}</Link>;
         })}
-        <Link href="/ucet" className="nav-button" title={prihlaseneJmeno || "Přihlásit se"}>
+        <Link href="/ucet" className="nav-button" title={prihlaseneJmeno || "Přihlásit se"} onClick={() => nastavitOtevreno(false)}>
           <span className="nav-account-label">{prihlaseneJmeno || "Přihlásit se"}</span><span aria-hidden="true">→</span>
         </Link>
       </nav>
@@ -34,6 +34,7 @@ export default function NavigaceHlavicky({ signedInName: prihlaseneJmeno }: { si
         type="button"
         onClick={() => nastavitOtevreno((hodnotaAktualni) => !hodnotaAktualni)}
         aria-expanded={otevreno}
+        aria-controls="primary-navigation"
         aria-label={otevreno ? "Zavřít menu" : "Otevřít menu"}
       >
         <span className="menu-line" /><span className="menu-line" />

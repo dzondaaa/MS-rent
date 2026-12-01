@@ -47,6 +47,7 @@ main{min-height:65vh}
 
 .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .header-inner{height:84px;display:flex;align-items:center;gap:28px}
+.header-controls{margin-left:auto;display:flex;align-items:center;gap:8px}
 .logo{position:relative;width:126px;height:82px;display:flex;align-items:center;justify-content:center;flex:0 0 126px}
 .brand-logo{width:118px;height:auto;object-fit:contain;transition:transform .22s ease,opacity .22s ease}
 .logo:hover .brand-logo{transform:translateY(-2px)}
@@ -417,7 +418,7 @@ h3{font-size:21px;line-height:1.2;margin:0 0 8px}
 
 @media(max-width:920px){
   .menu-button{display:block}
-  .nav{display:flex;position:absolute;top:84px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:9px 18px 17px;flex-direction:column;align-items:stretch;margin:0;gap:0;transform:translateY(-16px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s ease,opacity .28s ease,visibility .28s ease}
+  .nav{display:flex;position:absolute;z-index:60;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:9px 18px 17px;flex-direction:column;align-items:stretch;margin:0;gap:0;transform:translateY(-16px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s ease,opacity .28s ease,visibility .28s ease}
   .nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
   .nav a{padding:11px 0}.nav>a:not(.nav-button):after{display:none}.nav .nav-button{text-align:center;padding:11px;margin-top:6px}
   .hero-grid,.simple-grid,.machine-detail,.contact-grid,.about-grid{grid-template-columns:1fr}
@@ -434,7 +435,7 @@ h3{font-size:21px;line-height:1.2;margin:0 0 8px}
 
 @media(max-width:640px){
   .container{width:min(var(--max),calc(100% - 28px))}
-  .header-inner{height:74px;gap:12px}.logo{width:100px;height:68px;flex-basis:100px}.brand-logo{width:94px}.nav{top:74px}
+  .header-inner{height:74px;gap:12px}.logo{width:100px;height:68px;flex-basis:100px}.brand-logo{width:94px}
   .hero{padding:34px 0 42px}.hero-grid{gap:24px}.hero-copy h1{font-size:clamp(40px,12vw,52px)}
   .eyebrow{font-size:11px;line-height:1.45}.lead{font-size:16px}
   .hero-points{grid-template-columns:1fr;margin-top:24px}.hero-points div{padding:10px 0}.hero-points div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
@@ -564,14 +565,14 @@ h3{font-size:21px;line-height:1.2;margin:0 0 8px}
   .home-hero-grid{gap:42px;grid-template-columns:1fr 1fr}
   .home-process{gap:35px}
   .header-inner{height:72px}
-  .nav{top:72px;gap:0}
+  .nav{gap:0}
   .nav .nav-button{max-width:none}
 }
 @media(max-width:640px){
   .header-inner{height:68px;gap:10px}
   .logo{width:92px;height:64px;flex-basis:92px}
   .brand-logo{width:88px}
-  .nav{top:68px}
+  .nav{gap:0}
   .home-hero{padding:38px 0 34px}
   .home-hero-grid,.home-process{grid-template-columns:1fr;gap:32px}
   .home-intro h1{font-size:clamp(39px,11vw,49px);max-width:500px}
@@ -833,7 +834,7 @@ input[type="file"]::file-selector-button{
 .cookie-preference-row input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--red)}
 .cookie-always-on{flex:none;color:var(--muted);font-size:10px;font-weight:700}
 .cookie-error{margin-top:8px!important;color:var(--red)!important;font-size:12px!important;font-weight:700}
-.cookie-settings-button{display:block;width:fit-content;margin:4px 0 0;padding:3px 0;border:0;border-radius:3px;background:transparent;color:var(--footer-muted);font:inherit;font-size:13px;line-height:1.4;text-align:right;cursor:pointer}
+.cookie-settings-button{display:block;width:fit-content;margin:4px 0 0 auto;padding:3px 0;border:0;border-radius:3px;background:transparent;color:var(--footer-muted);font:inherit;font-size:13px;line-height:1.4;text-align:right;cursor:pointer}
 .cookie-settings-button:hover{color:var(--footer-text);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){
   .cookie-panel{grid-template-columns:1fr;gap:12px;padding:16px}

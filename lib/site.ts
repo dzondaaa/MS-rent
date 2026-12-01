@@ -7,7 +7,7 @@ export const firemniNastaveni = {
   streetAddress: "Tichá 190",
   addressLocality: "Děčín XXXII-Boletice nad Labem",
   postalCode: "407 11",
-  url: "https://ms-rent.cz",
+  url: "https://www.ms-rent.cz",
   city: "Děčín",
   area: "Děčín a okolí",
   phone: "",
