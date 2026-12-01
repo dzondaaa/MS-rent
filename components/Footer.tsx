@@ -27,7 +27,7 @@ export default function Paticka() {
         </div>
 
         <div className="footer-links">
-          <Link href="/stroje">Nabídka</Link>
+          <Link href="/nabidka">Nabídka</Link>
           <Link href="/rezervace">Rezervace</Link>
           <Link href="/ucet">Můj účet</Link>
           <Link href="/o-nas">O nás</Link>

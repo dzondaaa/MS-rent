@@ -249,7 +249,9 @@ export default function PanelAdministrace({
       });
       const vysledekAktualni = await odpovedAktualni.json();
       if (!odpovedAktualni.ok) throw new Error(vysledekAktualni.message || "Položku se nepodařilo uložit.");
-      let zpravaUlozeni = vysledekAktualni.message || (identifikatorAktualni ? "Změny nabídky byly uloženy." : jeZverejnena ? "Položka byla úspěšně přidána do katalogu." : "Položka byla uložena jako skrytá.");
+      let zpravaUlozeni = identifikatorAktualni
+        ? jeZverejnena ? "Změny byly uloženy a položka je zveřejněná na webu." : "Změny byly uloženy a položka je skrytá."
+        : jeZverejnena ? "Položka byla úspěšně přidána do nabídky a zveřejněna na webu." : "Položka byla uložena jako skrytá.";
       let typUlozeni: "success" | "info" = "success";
       if (vysledekAktualni.notifications && !vysledekAktualni.notifications.configured) {
         zpravaUlozeni += " E-mailová oznámení se odešlou po nastavení SMTP.";

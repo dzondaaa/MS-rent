@@ -119,7 +119,7 @@ export async function odeslatUpozorneniNaNabidku(identifikatorNabidky?: string) 
           "",
           radekAktualni.description,
           "",
-          zakladniAdresa + "/stroje/" + radekAktualni.slug,
+          zakladniAdresa + "/nabidka/" + radekAktualni.slug,
           "",
           "Oznámení můžete vypnout zde: " + zakladniAdresa + "/odhlaseni?token=" + radekAktualni.unsubscribe_token
         ].join("\n")

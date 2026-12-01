@@ -26,14 +26,14 @@ export default async function UvodniStranka() {
             <p className="lead">Půjčení vozíku a vybavení, dovoz materiálu i menší výkopové práce. Nejdřív probereme, co potřebujete, a domluvíme cenu i termín.</p>
             <div className="buttons">
               <Link href="/kontakt" className="button primary">Domluvit poptávku</Link>
-              <Link href="/stroje" className="button">Aktuální nabídka</Link>
+              <Link href="/nabidka" className="button">Aktuální nabídka</Link>
             </div>
             <p className="home-location"><Ikona name="pin" /> Děčín a blízké okolí</p>
           </div>
 
           <aside className="home-service-list" aria-label="Přehled služeb">
             <p className="eyebrow">S čím pomůžeme</p>
-            <Link href="/stroje?typ=pronajem" className="home-service-row">
+            <Link href="/nabidka?typ=pronajem" className="home-service-row">
               <span className="home-service-number">01</span><span><strong>Pronájem techniky</strong><small>Vozík a vybavení podle nabídky</small></span><span aria-hidden="true">→</span>
             </Link>
             <Link href="/kontakt?sluzba=Dovoz%20materi%C3%A1lu" className="home-service-row">
@@ -51,7 +51,7 @@ export default async function UvodniStranka() {
         <div className="container">
           <div className="section-heading">
             <div><span className="eyebrow">Nabídka</span><h2>Co je právě k dispozici</h2></div>
-            <Link href="/stroje" className="text-link">Celá nabídka <span aria-hidden="true">→</span></Link>
+            <Link href="/nabidka" className="text-link">Celá nabídka <span aria-hidden="true">→</span></Link>
           </div>
           {nabidkyAktualni.length ? (
             <div className="machine-grid">{nabidkyAktualni.slice(0, 3).map((nabidkaAktualni) => <KartaNabidky key={nabidkaAktualni.id} machine={nabidkaAktualni} />)}</div>

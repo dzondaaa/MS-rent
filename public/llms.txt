@@ -5,17 +5,17 @@
 ## Hlavní stránky
 
 - [Domů](https://ms-rent.cz/): Přehled půjčovny a nabídky stavební techniky.
-- [Stroje](https://ms-rent.cz/stroje): Kompletní nabídka strojů k pronájmu.
+- [Nabídka](https://ms-rent.cz/nabidka): Aktuální nabídka služeb a vybavení.
 - [O nás](https://ms-rent.cz/o-nas): Informace o půjčovně MS-rent.
 - [FAQ](https://ms-rent.cz/faq): Časté otázky k pronájmu.
 - [Kontakt](https://ms-rent.cz/kontakt): Kontaktní údaje a nezávazná poptávka.
 
 ## Stroje k pronájmu
 
-- [Pásový minibagr](https://ms-rent.cz/stroje/minibagr): Výkopy, drenáže, základy a terénní práce.
-- [Pásový dumper](https://ms-rent.cz/stroje/dumper): Převoz zeminy, suti, štěrku a stavebního materiálu.
-- [Vibrační deska](https://ms-rent.cz/stroje/vibracni-deska): Hutnění štěrku, podkladů a ploch pod dlažbu.
-- [Vibrační pěch](https://ms-rent.cz/stroje/vibracni-pech): Hutnění zeminy v úzkých a hůře přístupných místech.
+- [Pásový minibagr](https://ms-rent.cz/nabidka/minibagr): Výkopy, drenáže, základy a terénní práce.
+- [Pásový dumper](https://ms-rent.cz/nabidka/dumper): Převoz zeminy, suti, štěrku a stavebního materiálu.
+- [Vibrační deska](https://ms-rent.cz/nabidka/vibracni-deska): Hutnění štěrku, podkladů a ploch pod dlažbu.
+- [Vibrační pěch](https://ms-rent.cz/nabidka/vibracni-pech): Hutnění zeminy v úzkých a hůře přístupných místech.
 
 ## Lokalita
 

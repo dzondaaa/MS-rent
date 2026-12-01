@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statickeStranky: MetadataRoute.Sitemap = [
     { url: seoNastaveni.url, changeFrequency: "weekly", priority: 1 },
-    { url: seoNastaveni.url + "/stroje", changeFrequency: "weekly", priority: 0.9 },
+    { url: seoNastaveni.url + "/nabidka", changeFrequency: "weekly", priority: 0.9 },
     { url: seoNastaveni.url + "/o-nas", changeFrequency: "monthly", priority: 0.6 },
     { url: seoNastaveni.url + "/faq", changeFrequency: "monthly", priority: 0.6 },
     { url: seoNastaveni.url + "/kontakt", changeFrequency: "monthly", priority: 0.8 },
@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const nabidkyAktualni = await seznamZverejnenychNabidek();
   const strankyNabidek: MetadataRoute.Sitemap = nabidkyAktualni.map((nabidkaAktualni) => ({
-    url: seoNastaveni.url + "/stroje/" + nabidkaAktualni.slug,
+    url: seoNastaveni.url + "/nabidka/" + nabidkaAktualni.slug,
     changeFrequency: "weekly",
     priority: 0.8
   }));

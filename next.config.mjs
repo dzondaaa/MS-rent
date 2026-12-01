@@ -25,6 +25,12 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"]
   },
+  async redirects() {
+    return [
+      { source: "/stroje", destination: "/nabidka", permanent: true },
+      { source: "/stroje/:slug", destination: "/nabidka/:slug", permanent: true }
+    ];
+  },
   async headers() {
     const headers = [
       { key: "X-Content-Type-Options", value: "nosniff" },

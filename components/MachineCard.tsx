@@ -6,7 +6,7 @@ import CenyZaDen from "@/components/DailyRates";
 export default function KartaNabidky({ machine }: { machine: Nabidka }) {
   return (
     <article className="machine-card" data-reveal="up">
-      <Link className="machine-card-link" href={`/stroje/${machine.slug}`} aria-label={`Zobrazit ${machine.title}`}>
+      <Link className="machine-card-link" href={`/nabidka/${machine.slug}`} aria-label={`Zobrazit ${machine.title}`}>
         <div className="machine-image">
           <Image src={machine.imagePath} alt={machine.title} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized={machine.imagePath.startsWith("https://")} />
           <span className="image-badge">{machine.category}</span>
