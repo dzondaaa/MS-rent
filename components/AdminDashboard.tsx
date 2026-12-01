@@ -496,7 +496,6 @@ export default function PanelAdministrace({
           </div>
           <label className="check-line trailer-discount-fields"><input name="vozik" type="checkbox" /> Vozík – uplatnit vícedenní slevu</label>
           <p className="form-note trailer-discount-note">U vozíku se sleva počítá z ceny pronájmu: 3–5 dní 15 %, od 6 dní 25 %.</p>
-          <p className="form-note offer-rental-note">Zadejte pracovní den, víkend i svátek včetně DPH. Dovoz zapůjčené techniky se připočítá zvlášť.</p>
           <p className="form-note offer-negotiated-note">Konečnou cenu správce stanoví při potvrzení, případně ji upraví podle aktuální konkurenční nabídky.</p>
           <p className="form-note offer-delivery-note">Dovoz materiálu je poptávka přes e-mail. Termín a cena se domluví podle místa doručení.</p>
           <p className="form-note offer-work-note">Práce se poptává přes kontaktní formulář. Zákazník doplní plochu, překážky, přístup a požadovaný termín.</p>
@@ -507,7 +506,6 @@ export default function PanelAdministrace({
             <label>Poznámka k ceně <span className="optional-label">nepovinné</span><input name="poznamkaKCene" maxLength={120} placeholder="Cena po domluvě" /></label>
             <div className="photo-field"><span>Fotografie položky <span className="optional-label">nejvýše 8</span></span><VyberFotografiiSpravce /></div>
           </div>
-          <p className="form-note">Fotografie vyberte přímo ze zařízení. Název i umístění vytvoří systém a obrázky se převedou do WebP.</p>
           <button className="button primary" disabled={probihaPozadavek} type="submit">{probihaPozadavek ? "Ukládám..." : "Přidat do nabídky"}</button>
           {zpravaStavuNabidky && <p className={`admin-form-feedback ${typStavuNabidky}`} role={typStavuNabidky === "error" ? "alert" : "status"} aria-live={typStavuNabidky === "error" ? "assertive" : "polite"}>{zpravaStavuNabidky}</p>}
         </form>
