@@ -28,6 +28,18 @@ function zabezpecitHtml(hodnotaAktualni: string) {
   return hodnotaAktualni.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+function ziskatZakladniAdresu() {
+  const vychoziAdresa = new URL(firemniNastaveni.url).origin;
+  try {
+    const nastavenaAdresa = new URL(process.env.SITE_URL || vychoziAdresa);
+    const lokalniAdresa = ["localhost", "127.0.0.1", "::1"].includes(nastavenaAdresa.hostname);
+    if (process.env.NODE_ENV === "production" && (lokalniAdresa || nastavenaAdresa.protocol !== "https:")) return vychoziAdresa;
+    return nastavenaAdresa.origin;
+  } catch {
+    return vychoziAdresa;
+  }
+}
+
 function textSOdkazy(hodnotaAktualni: string) {
   return hodnotaAktualni.split(/(https?:\/\/[^\s]+)/g).map((part) => {
     if (!/^https?:\/\//i.test(part)) return zabezpecitHtml(part);
@@ -45,10 +57,7 @@ function radekEmailu(hodnotaAktualni: string) {
 
 function vytvoritHtmlEmail(mail: ObsahEmailu) {
   const title = zabezpecitHtml(mail.subject.replace(/\s*\|\s*MS-rent$/i, ""));
-  let zakladniAdresa: string = firemniNastaveni.url;
-  try {
-    zakladniAdresa = new URL(process.env.SITE_URL || firemniNastaveni.url).origin;
-  } catch {}
+  const zakladniAdresa = ziskatZakladniAdresu();
   const adresaLoga = new URL("/assets/ms-profitech-email.png", zakladniAdresa).toString();
   const blocks = mail.text.split(/\n\s*\n/).filter(Boolean).map((block) => {
     const lines = block.split("\n").filter(Boolean);
@@ -98,7 +107,7 @@ export async function odeslatUpozorneniNaNabidku(identifikatorNabidky?: string) 
 
   let sent = 0;
   let failed = 0;
-  const zakladniAdresa = process.env.SITE_URL || firemniNastaveni.url;
+  const zakladniAdresa = ziskatZakladniAdresu();
 
   for (const radekAktualni of radkyAktualni) {
     try {
